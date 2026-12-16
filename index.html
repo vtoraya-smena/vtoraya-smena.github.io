@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вторая смена — ИИ-администратор для салона красоты | Мурманск</title>
+<meta name="description" content="ИИ-администратор для салонов красоты и частных мастеров: отвечает клиентам в мессенджерах, записывает на свободные окна и напоминает о визите. 14 дней бесплатно.">
+<meta property="og:title" content="Вторая смена — администратор, который отвечает в 23:40">
+<meta property="og:description" content="ИИ-администратор для салонов красоты: записывает клиентов из переписки, напоминает о визите и передаёт сложные вопросы вам. Первые 14 дней бесплатно.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235eead4'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='34' height='34' rx='10' fill='url(%23g)'/%3E%3Cpath d='M26.5 20.9A10.5 10.5 0 0 1 13.1 7.5a10.7 10.7 0 1 0 13.4 13.4Z' fill='%23071021'/%3E%3Ccircle cx='24' cy='9.5' r='1.7' fill='%23071021'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #070b18;
+    --bg-soft: #0b1226;
+    --panel: #101936;
+    --panel-2: #162146;
+    --line: rgba(148, 163, 255, .14);
+    --line-strong: rgba(148, 163, 255, .26);
+    --text: #eef2ff;
+    --muted: #98a4c6;
+    --mint: #5eead4;
+    --sky: #8ab4ff;
+    --violet: #a78bfa;
+    --pink: #f0abfc;
+    --amber: #fcd34d;
+    --radius: 22px;
+    --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--text);
+    background:
+      radial-gradient(900px 520px at 88% -8%, rgba(94, 234, 212, .13), transparent 62%),
+      radial-gradient(820px 520px at -8% 6%, rgba(139, 92, 246, .17), transparent 62%),
+      var(--bg);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .grad {
+    background: linear-gradient(100deg, var(--mint) 0%, var(--sky) 46%, var(--pink) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* header */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(7, 11, 24, .74);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-in { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 20px; }
+  .logo { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; font-size: 18px; letter-spacing: -.01em; }
+  .logo small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .02em; line-height: 1.1; margin-top: 1px; }
+  .nav { display: flex; gap: 28px; font-size: 14.5px; color: var(--muted); }
+  .nav a { text-decoration: none; transition: color .18s; }
+  .nav a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 13px 22px; border-radius: 999px; border: 1px solid transparent;
+    font: inherit; font-size: 15px; font-weight: 700; line-height: 1.2; text-decoration: none;
+    cursor: pointer; transition: transform .18s, box-shadow .18s, background .18s, border-color .18s;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: linear-gradient(135deg, #5eead4 0%, #8ab4ff 100%);
+    color: #061021;
+    box-shadow: 0 14px 34px -12px rgba(94, 234, 212, .6);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 18px 40px -12px rgba(94, 234, 212, .75); }
+  .btn-ghost { border-color: var(--line-strong); color: var(--text); background: rgba(255, 255, 255, .03); }
+  .btn-ghost:hover { border-color: rgba(94, 234, 212, .55); background: rgba(94, 234, 212, .07); }
+  .btn-sm { padding: 10px 18px; font-size: 14px; }
+  @media (max-width: 900px) { .nav { display: none; } }
+  @media (max-width: 520px) { .header-in .btn { display: none; } }
+
+  /* hero */
+  .hero { padding: 64px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 56px; align-items: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 13px; font-weight: 600; color: #c7f7ee;
+    background: rgba(94, 234, 212, .08); border: 1px solid rgba(94, 234, 212, .24);
+    padding: 7px 14px; border-radius: 999px;
+  }
+  .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(94, 234, 212, .18); animation: pulse 2.2s infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(94, 234, 212, .2); } 50% { box-shadow: 0 0 0 7px rgba(94, 234, 212, .04); } }
+  h1 { font-size: clamp(36px, 4.5vw, 58px); line-height: 1.05; letter-spacing: -.025em; font-weight: 800; margin: 22px 0 20px; }
+  .hero .lead { font-size: 18px; line-height: 1.62; color: #b9c3e0; margin: 0 0 30px; max-width: 560px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+  .hero-notes { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 14px; padding: 0; margin: 0; list-style: none; }
+  .hero-notes li { display: inline-flex; align-items: center; gap: 8px; }
+  .tick { flex: 0 0 auto; width: 17px; height: 17px; border-radius: 50%; background: rgba(94, 234, 212, .14); color: var(--mint); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero { padding-top: 44px; }
+    .hero .lead { max-width: none; }
+  }
+
+  /* chat */
+  .chat-wrap { position: relative; }
+  .chat-wrap::before {
+    content: ""; position: absolute; inset: -18% -12% -14% -12%;
+    background: radial-gradient(closest-side, rgba(94, 234, 212, .2), rgba(139, 92, 246, .16) 55%, transparent 78%);
+    filter: blur(28px); z-index: 0; pointer-events: none;
+  }
+  .chat-card {
+    position: relative; z-index: 1;
+    background: linear-gradient(180deg, #131d42 0%, #0c1330 100%);
+    border: 1px solid var(--line-strong); border-radius: 28px; overflow: hidden;
+    box-shadow: 0 44px 90px -36px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .06);
+    display: flex; flex-direction: column;
+  }
+  .chat-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, .02); }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%; flex: 0 0 auto;
+    background: linear-gradient(135deg, #5eead4, #8ab4ff 55%, #a78bfa);
+    color: #061021; font-weight: 800; font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .chat-who { line-height: 1.25; min-width: 0; }
+  .chat-who b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chat-who span { font-size: 12.5px; color: var(--mint); }
+  .chat-tag { margin-left: auto; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+  .chat-messages { height: 396px; overflow-y: auto; padding: 18px 16px 8px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; scrollbar-color: rgba(148, 163, 255, .3) transparent; }
+  .chat-messages::-webkit-scrollbar { width: 6px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: rgba(148, 163, 255, .28); border-radius: 99px; }
+  .msg {
+    max-width: 88%; padding: 11px 14px; border-radius: 17px;
+    font-size: 14px; line-height: 1.48; white-space: pre-line; overflow-wrap: anywhere;
+    animation: pop .22s ease-out;
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  .msg.bot { align-self: flex-start; background: #1b2754; border: 1px solid rgba(148, 163, 255, .13); border-bottom-left-radius: 6px; color: #e6ebff; }
+  .msg.user { align-self: flex-end; background: linear-gradient(135deg, #5eead4, #8ab4ff); color: #061021; font-weight: 600; border-bottom-right-radius: 6px; }
+  .msg.sys { align-self: center; max-width: 96%; text-align: center; font-size: 11.5px; line-height: 1.4; color: #9fe9dc; background: rgba(94, 234, 212, .07); border: 1px dashed rgba(94, 234, 212, .34); border-radius: 12px; padding: 6px 11px; }
+  .typing { align-self: flex-start; display: inline-flex; gap: 5px; padding: 13px 15px; background: #1b2754; border: 1px solid rgba(148, 163, 255, .13); border-radius: 17px; border-bottom-left-radius: 6px; }
+  .typing i { width: 6px; height: 6px; border-radius: 50%; background: #8fa3d9; animation: blink 1s infinite; }
+  .typing i:nth-child(2) { animation-delay: .15s; }
+  .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 8px 16px 10px; }
+  .chip {
+    font: inherit; font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 999px; cursor: pointer;
+    background: rgba(94, 234, 212, .07); border: 1px solid rgba(94, 234, 212, .26); color: #b6f3e8;
+    transition: background .16s, border-color .16s;
+  }
+  .chip:hover { background: rgba(94, 234, 212, .16); border-color: rgba(94, 234, 212, .5); }
+  .chat-form { display: flex; align-items: center; gap: 9px; padding: 4px 14px 14px; }
+  .chat-form input {
+    flex: 1; min-width: 0; height: 46px; padding: 0 16px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: rgba(7, 11, 24, .55); color: var(--text);
+    font: inherit; font-size: 14.5px; outline: none; transition: border-color .16s, box-shadow .16s;
+  }
+  .chat-form input::placeholder { color: #7482a8; }
+  .chat-form input:focus { border-color: rgba(94, 234, 212, .6); box-shadow: 0 0 0 3px rgba(94, 234, 212, .12); }
+  .send-btn {
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+    background: linear-gradient(135deg, #5eead4, #8ab4ff); color: #061021;
+    display: inline-flex; align-items: center; justify-content: center; transition: transform .15s, opacity .15s;
+  }
+  .send-btn:hover { transform: translateY(-1px); }
+  .send-btn:disabled { opacity: .45; cursor: default; transform: none; }
+  .chat-note { padding: 0 18px 14px; font-size: 11.5px; color: #6f7da4; text-align: center; }
+
+  /* sections */
+  .section { padding: 78px 0; }
+  .section-tight { padding: 34px 0 78px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mint); }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--mint); opacity: .7; }
+  h2 { font-size: clamp(28px, 3.5vw, 42px); line-height: 1.12; letter-spacing: -.022em; font-weight: 800; margin: 12px 0 14px; }
+  .section-lead { color: var(--muted); font-size: 17px; line-height: 1.62; max-width: 680px; margin: 0; }
+  .section-head { margin-bottom: 40px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .stat { background: linear-gradient(180deg, rgba(22, 33, 70, .72), rgba(14, 22, 48, .55)); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 24px; }
+  .stat b { display: block; font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -.03em; margin-bottom: 12px; background: linear-gradient(120deg, #5eead4, #8ab4ff 60%, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat p { margin: 0; color: #b9c3e0; font-size: 15px; line-height: 1.5; }
+  .footnote { margin: 18px 0 0; color: #6f7da4; font-size: 12.5px; line-height: 1.55; }
+  .footnote a { color: #8ea0cd; }
+  @media (max-width: 860px) { .stats { grid-template-columns: 1fr; } }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: linear-gradient(180deg, rgba(20, 31, 66, .78), rgba(13, 20, 45, .62)); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; transition: transform .2s, border-color .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-3px); border-color: rgba(94, 234, 212, .34); box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .8); }
+  .icon { width: 44px; height: 44px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; background: rgba(94, 234, 212, .1); border: 1px solid rgba(94, 234, 212, .22); color: var(--mint); margin-bottom: 16px; }
+  .icon svg { width: 22px; height: 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 18.5px; font-weight: 700; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.58; }
+  @media (max-width: 940px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .cards { grid-template-columns: 1fr; } }
+
+  .honest { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  .honest-box { border-radius: var(--radius); padding: 26px 26px 24px; border: 1px solid var(--line); background: rgba(12, 19, 42, .55); }
+  .honest-box h3 { margin: 0 0 14px; font-size: 17px; display: flex; align-items: center; gap: 10px; }
+  .honest-box ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .honest-box li { display: flex; gap: 10px; font-size: 15px; color: #b9c3e0; line-height: 1.5; }
+  .mark-yes { color: var(--mint); font-weight: 800; }
+  .mark-no { color: #fca5a5; font-weight: 800; }
+  @media (max-width: 760px) { .honest { grid-template-columns: 1fr; } }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
+  .step { position: relative; padding: 28px 24px 24px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(180deg, rgba(20, 31, 66, .78), rgba(13, 20, 45, .62)); }
+  .step .num { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--mint); margin-bottom: 14px; display: block; }
+  .step h3 { margin: 0 0 8px; font-size: 19px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.58; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .plan { position: relative; display: flex; flex-direction: column; border-radius: 26px; padding: 30px 26px 26px; background: linear-gradient(180deg, rgba(20, 31, 66, .78), rgba(13, 20, 45, .62)); border: 1px solid var(--line); }
+  .plan.featured { border-color: transparent; background: linear-gradient(#101a3c, #0d1533) padding-box, linear-gradient(140deg, rgba(94, 234, 212, .9), rgba(138, 180, 255, .55) 45%, rgba(240, 171, 252, .8)) border-box; border: 1px solid transparent; box-shadow: 0 30px 70px -34px rgba(94, 234, 212, .45); }
+  .plan-badge { position: absolute; top: -13px; left: 26px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #061021; background: linear-gradient(135deg, #5eead4, #8ab4ff); padding: 6px 12px; border-radius: 999px; }
+  .plan h3 { margin: 0 0 4px; font-size: 20px; }
+  .plan .who { color: var(--muted); font-size: 14px; margin: 0 0 18px; min-height: 42px; }
+  .price { display: flex; align-items: baseline; gap: 7px; margin-bottom: 20px; }
+  .price b { font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .price span { color: var(--muted); font-size: 15px; }
+  .plan ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; }
+  .plan li { display: flex; gap: 10px; font-size: 14.5px; color: #c5cde6; line-height: 1.45; }
+  .plan .btn { margin-top: auto; width: 100%; }
+  .plans-note { margin: 22px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+  .plans-note b { color: var(--text); }
+  @media (max-width: 940px) { .plans { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } .plan .who { min-height: 0; } }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(12, 19, 42, .5); }
+  table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 14.5px; }
+  th, td { padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td, tr:last-child th { border-bottom: 0; }
+  thead th { font-size: 13px; font-weight: 700; color: #c5cde6; background: rgba(255, 255, 255, .025); }
+  tbody th { font-weight: 600; color: #c5cde6; width: 27%; }
+  td { color: var(--muted); }
+  .col-us { background: rgba(94, 234, 212, .06); color: #d9fbf4; }
+  thead .col-us { color: var(--mint); }
+  td.col-us { font-weight: 600; }
+  tbody tr:last-child th { border-bottom-left-radius: var(--radius); }
+
+  .faq { display: grid; gap: 10px; max-width: 860px; }
+  details { border: 1px solid var(--line); border-radius: 16px; background: rgba(14, 22, 48, .55); padding: 0 20px; transition: border-color .2s, background .2s; }
+  details[open] { border-color: rgba(94, 234, 212, .3); background: rgba(16, 26, 56, .8); }
+  summary { list-style: none; cursor: pointer; padding: 18px 34px 18px 0; font-weight: 700; font-size: 16.5px; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-size: 22px; font-weight: 400; color: var(--mint); transition: transform .2s; line-height: 1; }
+  details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  details p { margin: 0 0 18px; color: var(--muted); font-size: 15px; line-height: 1.62; max-width: 760px; }
+
+  .cta-box {
+    position: relative; overflow: hidden; border-radius: 30px; padding: 52px 44px; text-align: center;
+    background:
+      radial-gradient(520px 260px at 12% 0%, rgba(94, 234, 212, .22), transparent 65%),
+      radial-gradient(520px 300px at 92% 100%, rgba(167, 139, 250, .24), transparent 65%),
+      #101936;
+    border: 1px solid var(--line-strong);
+  }
+  .cta-box h2 { max-width: 760px; margin: 0 auto 14px; }
+  .cta-box p { max-width: 620px; margin: 0 auto 28px; color: #b9c3e0; font-size: 17px; line-height: 1.6; }
+  .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .cta-box .cta-note { margin: 20px 0 0; color: #7e8cb1; font-size: 13px; line-height: 1.5; }
+  @media (max-width: 640px) { .cta-box { padding: 38px 22px; } }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: #7e8cb1; font-size: 13.5px; }
+  .footer-in { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: center; justify-content: space-between; }
+  .footer-in a { text-decoration: none; color: #a7b4d6; }
+  .footer-in a:hover { color: var(--text); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="Вторая смена — на главную">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#8ab4ff"/><stop offset="1" stop-color="#f0abfc"/></linearGradient></defs><rect width="34" height="34" rx="10" fill="url(#lg)"/><path d="M26.5 20.9A10.5 10.5 0 0 1 13.1 7.5a10.7 10.7 0 1 0 13.4 13.4Z" fill="#071021"/><circle cx="24" cy="9.5" r="1.7" fill="#071021"/></svg>
+      <span>Вторая смена<small>ИИ-администратор · Мурманск</small></span>
+    </a>
+    <nav class="nav" aria-label="Разделы страницы">
+      <a href="#what">Что умеет</a>
+      <a href="#how">Как подключить</a>
+      <a href="#pricing">Тарифы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <!-- ЗАМЕНИТЕ ссылку и телефон на свои (см. README) -->
+    <a class="btn btn-primary btn-sm" href="https://vk.com/szhhz" target="_blank" rel="noopener">Написать во ВКонтакте</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><span class="dot"></span>Работает 24/7 · Telegram и ВКонтакте</span>
+        <h1>Ваш салон отвечает клиентам даже <span class="grad">в 23:40</span></h1>
+        <p class="lead">«Вторая смена» — ИИ-администратор для салонов красоты и частных мастеров. Отвечает в мессенджерах, записывает на реальные свободные окна, напоминает о визите и передаёт вам только то, что правда требует человека.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#demo">Попробовать бота <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#pricing">Посмотреть тарифы</a>
+        </div>
+        <ul class="hero-notes">
+          <li><span class="tick">✓</span>14 дней бесплатно</li>
+          <li><span class="tick">✓</span>Без предоплаты</li>
+          <li><span class="tick">✓</span>Подключение за 1 день</li>
+        </ul>
+      </div>
+
+      <div class="chat-wrap" id="demo">
+        <div class="chat-card" aria-label="Демо-чат с ИИ-администратором">
+          <div class="chat-head">
+            <div class="avatar" aria-hidden="true">А</div>
+            <div class="chat-who">
+              <b>Ася · студия «Сияние»</b>
+              <span>онлайн · отвечает сразу</span>
+            </div>
+            <span class="chat-tag">демо</span>
+          </div>
+          <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="Переписка с ботом"></div>
+          <div class="chips" id="chat-chips" aria-label="Примеры сообщений">
+            <button class="chip" type="button">Хочу на маникюр в субботу</button>
+            <button class="chip" type="button">Сколько стоит педикюр?</button>
+            <button class="chip" type="button">Есть парковка?</button>
+            <button class="chip" type="button">Хочу перенести запись</button>
+          </div>
+          <form class="chat-form" id="chat-form" autocomplete="off">
+            <label class="sr-only" for="chat-input">Сообщение боту</label>
+            <input id="chat-input" type="text" placeholder="Напишите сообщение…" maxlength="300" enterkeyhint="send">
+            <button class="send-btn" id="chat-send" type="submit" aria-label="Отправить">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+          <div class="chat-note">Живое демо на демо-салоне. Сообщения никуда не отправляются.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-label="Цифры">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat">
+          <b>7%</b>
+          <p>обращений в салоны вечером, ночью и в выходные остаются без ответа: клиент пишет в соседний салон или не записывается вовсе</p>
+        </div>
+        <div class="stat">
+          <b>от 55 000 ₽</b>
+          <p>предлагают администратору салона в Мурманске по открытым вакансиям. «Вторая смена» стоит меньше 8% от этой суммы и не уходит в отпуск</p>
+        </div>
+        <div class="stat">
+          <b>11,2%</b>
+          <p>клиентов не доходят до визита, если запись ведётся вручную в мессенджере. С онлайн-записью и напоминаниями — 4,1%</p>
+        </div>
+      </div>
+      <p class="footnote">Источники: Alteg, август 2026 (50 салонов, 14 662 диалога); вакансии администраторов в Мурманске на декабрь 2026 (55–60 тыс. ₽); сервис онлайн-записи «Эпик», 2026 (34 студии, около 5 200 записей). Цифры зависят от салона — на пилоте считаем ваши.</p>
+    </div>
+  </section>
+
+  <section class="section" id="what">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Что делает</span>
+        <h2>Одна переписка — и клиент записан</h2>
+        <p class="section-lead">Бот не заставляет клиента нажимать кнопки и выбирать из меню. Клиент пишет как в обычном чате: «хочу на маникюр в субботу после обеда» — и получает свободные окна.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"/></svg></div>
+          <h3>Отвечает за секунды</h3>
+          <p>Круглосуточно, в выходные и в час пик. Клиент не ждёт до утра и не уходит к соседнему салону, где ответили первыми.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M8 15h3M8 18h6"/></svg></div>
+          <h3>Записывает на свободные окна</h3>
+          <p>Знает услуги, цены, длительность и график мастеров. Предлагает только реально свободное время и не даёт записать двоих на одно окно.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></div>
+          <h3>Напоминает о визите</h3>
+          <p>За 24 часа и за 2 часа до записи. Клиент может перенести или отменить в пару сообщений — окно освобождается для других.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17.5h.01"/></svg></div>
+          <h3>Отвечает на частые вопросы</h3>
+          <p>Цены, адрес, вход, парковка, оплата, сертификаты. Ответы берутся из вашей анкеты, а не придумываются нейросетью.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
+          <h3>Передаёт человеку</h3>
+          <p>Жалоба, просьба о скидке, нестандартный вопрос или услуга, которой у вас нет, — бот не фантазирует, а присылает вам уведомление.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3>Показывает, что происходит</h3>
+          <p>Каждая запись и каждый переданный вопрос приходят администратору в Telegram. Итоги можно посмотреть одной командой.</p>
+        </article>
+      </div>
+
+      <div class="honest">
+        <div class="honest-box">
+          <h3><span class="mark-yes">✓</span> Что бот берёт на себя</h3>
+          <ul>
+            <li><span class="mark-yes">✓</span> Переписку о записи: услуга, мастер, время, имя, телефон</li>
+            <li><span class="mark-yes">✓</span> Ответы на типовые вопросы и прайс</li>
+            <li><span class="mark-yes">✓</span> Напоминания, перенос и отмену визита</li>
+            <li><span class="mark-yes">✓</span> Ночные и выходные сообщения</li>
+          </ul>
+        </div>
+        <div class="honest-box">
+          <h3><span class="mark-no">—</span> Чего он не делает</h3>
+          <ul>
+            <li><span class="mark-no">—</span> Не выдумывает цены, скидки и свободное время</li>
+            <li><span class="mark-no">—</span> Не спорит с недовольным клиентом — зовёт вас</li>
+            <li><span class="mark-no">—</span> Не заменяет администратора в зале: встреча, оплата и кофе остаются людям</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Как подключить</span>
+        <h2>Один день на настройку — и бот отвечает вашим клиентам</h2>
+        <p class="section-lead">От вас нужны прайс, график мастеров и список частых вопросов. Всё остальное — на нас.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Присылаете вводные</h3>
+          <p>Прайс, фото графика или доступ к журналу записи, частые вопросы. Хватит скриншотов и голосового на 5 минут — за 15 минут всё соберём сами.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>Настраиваем и проверяем</h3>
+          <p>Загружаем услуги, мастеров, окна и ответы. Прогоняем десяток сценариев: запись, перенос, вопрос о парковке, нестандартное сообщение.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>14 дней свободного плавания</h3>
+          <p>Бот работает на реальных клиентах, вы смотрите записи и переписки. Понравилось — переходите на тариф. Нет — просто отключаете, денег не должны.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Тарифы</span>
+        <h2>Дешевле одного пропущенного визита</h2>
+        <p class="section-lead">Подписка стоит меньше двух визитов на маникюр. Если бот вернёт двух клиентов в месяц — она уже окупилась.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Старт</h3>
+          <p class="who">Частному мастеру, который сам себе администратор</p>
+          <div class="price"><b>1 990 ₽</b><span>/ мес</span></div>
+          <ul>
+            <li><span class="tick">✓</span> 1 мастер, услуги и цены ваши</li>
+            <li><span class="tick">✓</span> Telegram или ВКонтакте</li>
+            <li><span class="tick">✓</span> До 100 обращений в месяц</li>
+            <li><span class="tick">✓</span> Запись, напоминания, передача вам сложных вопросов</li>
+          </ul>
+          <a class="btn btn-ghost" href="#cta">Попробовать 14 дней</a>
+        </article>
+        <article class="plan featured">
+          <span class="plan-badge">Для салона</span>
+          <h3>Студия</h3>
+          <p class="who">Салону или студии до 5 мастеров</p>
+          <div class="price"><b>3 900 ₽</b><span>/ мес</span></div>
+          <ul>
+            <li><span class="tick">✓</span> До 5 мастеров и их расписание</li>
+            <li><span class="tick">✓</span> Telegram и ВКонтакте</li>
+            <li><span class="tick">✓</span> До 400 обращений в месяц</li>
+            <li><span class="tick">✓</span> Запись, перенос, отмена, напоминания за 24 ч и за 2 ч</li>
+            <li><span class="tick">✓</span> Уведомления администратору и сводка по записям</li>
+          </ul>
+          <a class="btn btn-primary" href="#cta">Попробовать 14 дней</a>
+        </article>
+        <article class="plan">
+          <h3>Салон</h3>
+          <p class="who">Большому салону или сети из двух филиалов</p>
+          <div class="price"><b>6 900 ₽</b><span>/ мес</span></div>
+          <ul>
+            <li><span class="tick">✓</span> До 15 мастеров и 2 филиала</li>
+            <li><span class="tick">✓</span> До 1 000 обращений в месяц</li>
+            <li><span class="tick">✓</span> Всё из «Студии»</li>
+            <li><span class="tick">✓</span> Приоритетная поддержка и правки сценария</li>
+            <li><span class="tick">✓</span> Интеграция с YCLIENTS или DIKIDI — по готовности, клиентам тарифа бесплатно</li>
+          </ul>
+          <a class="btn btn-ghost" href="#cta">Обсудить внедрение</a>
+        </article>
+      </div>
+      <p class="plans-note"><b>Подключение и настройка — 0 ₽.</b> Первым десяти салонам Мурманска — 14 дней бесплатно и −20% на первые три месяца. Оплата по месяцам, без привязки к сроку.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Сравнение">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Сравнение</span>
+        <h2>Живой администратор, бот с кнопками или «Вторая смена»</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Что важно салону</th>
+              <th scope="col">Живой администратор</th>
+              <th scope="col">Бот с кнопками</th>
+              <th scope="col" class="col-us">Вторая смена</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Отвечает ночью и в выходные</th>
+              <td>Нет, только в смену</td>
+              <td>Да</td>
+              <td class="col-us">Да, 24/7</td>
+            </tr>
+            <tr>
+              <th scope="row">Понимает «хочу на маникюр в субботу после обеда»</th>
+              <td>Да</td>
+              <td>Нет, нужно меню</td>
+              <td class="col-us">Да</td>
+            </tr>
+            <tr>
+              <th scope="row">Видит свободные окна мастеров</th>
+              <td>Да</td>
+              <td>Обычно нет</td>
+              <td class="col-us">Да</td>
+            </tr>
+            <tr>
+              <th scope="row">Придумывает цены и скидки</th>
+              <td>Бывает</td>
+              <td>Нет</td>
+              <td class="col-us">Нет, всё из прайса</td>
+            </tr>
+            <tr>
+              <th scope="row">Стоимость в месяц</th>
+              <td>от 55 000 ₽</td>
+              <td>от 990 ₽</td>
+              <td class="col-us">от 1 990 ₽</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Вопросы</span>
+        <h2>Что обычно спрашивают владельцы</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>А если бот ошибётся или ответит не то?</summary>
+          <p>Цены, услуги и свободные окна бот берёт из вашей анкеты и журнала записи — сочинять их он не умеет. Если вопрос выходит за рамки сценария, бот так и пишет: «передам администратору» — и присылает вам уведомление. Вы отвечаете клиенту сами или подсказываете боту, что добавить в ответы.</p>
+        </details>
+        <details>
+          <summary>У нас нет онлайн-записи, всё в блокноте и переписках. Подойдёт?</summary>
+          <p>Да. На старте бот ведёт собственный журнал записей: каждая запись приходит вам в Telegram, занятые окна исчезают из расписания. Если у вас уже есть YCLIENTS или DIKIDI — сейчас бот дублирует записи вам в Telegram, а интеграцию с вашей системой подключаем на тарифе «Салон» по мере готовности.</p>
+        </details>
+        <details>
+          <summary>Клиенты пишут в WhatsApp. Можно туда?</summary>
+          <p>В базе бот работает в Telegram и ВКонтакте. WhatsApp подключаем через официального провайдера — это отдельная услуга, потому что WhatsApp берёт плату за каждое сообщение. MAX подключаем по запросу после пилота.</p>
+        </details>
+        <details>
+          <summary>Сколько времени занимает запуск?</summary>
+          <p>Обычно один день: утром присылаете прайс и график, вечером проверяете бота на тестовом диалоге. Если данные в порядке — запускаем в тот же день.</p>
+        </details>
+        <details>
+          <summary>Что с персональными данными клиентов?</summary>
+          <p>Бот сохраняет только то, что нужно для визита: имя, телефон, услугу, мастера и время. База хранится на сервере в России. Мы не передаём данные третьим лицам и не используем их для рассылок без вашего согласия.</p>
+        </details>
+        <details>
+          <summary>Как оплатить?</summary>
+          <p>По счёту или переводом. Работаем как самозанятые, после оплаты присылаем чек. Можно платить помесячно — без оплаты на год вперёд.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cta">
+    <div class="wrap">
+      <div class="cta-box">
+        <span class="eyebrow" style="justify-content:center">Начнём с бесплатного пилота</span>
+        <h2>Покажем бота, который записывает клиентов от имени вашего салона</h2>
+        <p>Пришлите ссылку на ваш Telegram или группу ВК и прайс. Соберём демо на ваших услугах — посмотрите, как это выглядит для клиента, и решите, нужен ли пилот.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://vk.com/szhhz" target="_blank" rel="noopener">Написать во ВКонтакте</a>
+          <a class="btn btn-ghost" href="#demo">Ещё раз посмотреть демо</a>
+        </div>
+        <p class="cta-note">Отвечаю лично. Первым десяти салонам Мурманска — 14 дней бесплатно и −20% на первые три месяца.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <div>© 2026 «Вторая смена» · Мурманск · ИИ-администратор для салонов красоты</div>
+    <div><a href="#demo">Демо</a> · <a href="#pricing">Тарифы</a> · <a href="#faq">Вопросы</a></div>
+  </div>
+</footer>
+
+<script>
+window.SALON_CONFIG = {
+  "salon": {
+    "name": "Студия «Сияние»",
+    "description": "Демо-салон для показа возможностей бота. Подставьте сюда данные клиента.",
+    "address": "Мурманск, проспект Ленина, 82, 2 этаж",
+    "landmark": "вход со двора, вывеска «Сияние»",
+    "phone": "+7 (8152) 00-00-00",
+    "working_hours": "ежедневно с 10:00 до 21:00",
+    "payment": "наличными, картой или по СБП",
+    "parking": "во дворе дома, 5 бесплатных мест",
+    "booking_horizon_days": 14,
+    "slot_step_minutes": 30,
+    "lead_time_minutes": 60
+  },
+  "services": [
+    {
+      "id": "manicure",
+      "name": "Маникюр с покрытием",
+      "price": 2200,
+      "duration": 120,
+      "masters": [
+        "anna",
+        "darya"
+      ],
+      "keywords": [
+        "маникюр",
+        "ногти",
+        "ногтей",
+        "ноготки",
+        "гель-лак",
+        "гель лак",
+        "френч",
+        "наращивание ногтей"
+      ]
+    },
+    {
+      "id": "pedicure",
+      "name": "Педикюр с покрытием",
+      "price": 2800,
+      "duration": 120,
+      "masters": [
+        "anna"
+      ],
+      "keywords": [
+        "педикюр",
+        "стопы",
+        "стоп",
+        "пятки",
+        "пяточки"
+      ]
+    },
+    {
+      "id": "lashes",
+      "name": "Наращивание ресниц",
+      "price": 2600,
+      "duration": 150,
+      "masters": [
+        "marina"
+      ],
+      "keywords": [
+        "ресницы",
+        "ресниц",
+        "реснички",
+        "ресничек",
+        "наращивание ресниц"
+      ]
+    },
+    {
+      "id": "brows",
+      "name": "Ламинирование бровей",
+      "price": 1400,
+      "duration": 60,
+      "masters": [
+        "marina"
+      ],
+      "keywords": [
+        "брови",
+        "бровей",
+        "бровям",
+        "ламинирование бровей",
+        "укладка бровей",
+        "коррекция бровей"
+      ]
+    },
+    {
+      "id": "haircut",
+      "name": "Женская стрижка",
+      "price": 1600,
+      "duration": 60,
+      "masters": [
+        "olga"
+      ],
+      "keywords": [
+        "стрижка",
+        "стрижку",
+        "стричься",
+        "постричься",
+        "подстричься",
+        "подстричь",
+        "каре"
+      ]
+    },
+    {
+      "id": "coloring",
+      "name": "Окрашивание в один тон",
+      "price": 3800,
+      "duration": 120,
+      "masters": [
+        "olga"
+      ],
+      "keywords": [
+        "окрашивание",
+        "покрасить",
+        "покраситься",
+        "краска",
+        "в один тон",
+        "тонирование",
+        "затонировать"
+      ]
+    }
+  ],
+  "masters": [
+    {
+      "id": "anna",
+      "name": "Анна",
+      "start": "10:00",
+      "end": "20:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    {
+      "id": "darya",
+      "name": "Дарья",
+      "start": "11:00",
+      "end": "20:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "marina",
+      "name": "Марина",
+      "start": "11:00",
+      "end": "20:00",
+      "days": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ]
+    },
+    {
+      "id": "olga",
+      "name": "Ольга",
+      "start": "10:00",
+      "end": "19:00",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "topic": "address",
+      "keywords": [
+        "адрес",
+        "где вы",
+        "где находитесь",
+        "как добраться",
+        "как найти",
+        "где расположен",
+        "как пройти",
+        "где это"
+      ],
+      "answer": "Мы в центре Мурманска: проспект Ленина, 82, 2 этаж, вход со двора. Ориентир — вывеска «Сияние» над входом."
+    },
+    {
+      "topic": "hours",
+      "keywords": [
+        "график",
+        "во сколько работаете",
+        "работаете ли",
+        "вы работаете",
+        "открыты",
+        "до скольки",
+        "со скольки",
+        "в какое время работаете",
+        "рабочие часы",
+        "в воскресенье работаете",
+        "в субботу работаете"
+      ],
+      "answer": "Студия работает ежедневно с 10:00 до 21:00, без выходных."
+    },
+    {
+      "topic": "parking",
+      "keywords": [
+        "парковк",
+        "припарковать",
+        "припарковаться",
+        "парковка",
+        "где оставить машину",
+        "машину поставить"
+      ],
+      "answer": "Во дворе дома есть 5 бесплатных мест для клиентов. Если мест не окажется, можно встать на проспекте Ленина напротив."
+    },
+    {
+      "topic": "payment",
+      "keywords": [
+        "как оплатить",
+        "чем можно оплатить",
+        "оплата",
+        "картой",
+        "наличными",
+        "сбп",
+        "перевод",
+        "рассрочк"
+      ],
+      "answer": "Оплатить можно наличными, картой или по СБП. Чек пришлю на телефон или почту — как удобнее."
+    },
+    {
+      "topic": "children",
+      "keywords": [
+        "с ребенком",
+        "с ребёнком",
+        "с детьми",
+        "детский"
+      ],
+      "answer": "С детьми можно, но лучше предупредить заранее — подберём окно, когда в студии спокойнее."
+    },
+    {
+      "topic": "certificate",
+      "keywords": [
+        "сертификат",
+        "подарочный",
+        "подарок"
+      ],
+      "answer": "Подарочные сертификаты есть на любую сумму от 1 000 ₽. Администратор поможет оформить и пришлёт красивый вариант в мессенджер."
+    },
+    {
+      "topic": "masters",
+      "keywords": [
+        "какие мастера",
+        "кто работает",
+        "какие специалисты",
+        "сколько мастеров"
+      ],
+      "answer": "Сейчас работают Анна (маникюр и педикюр), Дарья (маникюр), Марина (ресницы и брови) и Ольга (стрижки и окрашивание)."
+    }
+  ],
+  "unknown": [
+    "татуаж",
+    "перманент",
+    "ботокс",
+    "пилинг",
+    "чистка лица",
+    "эпиляц",
+    "шугаринг",
+    "массаж",
+    "косметолог",
+    "инъекц",
+    "уколы красоты",
+    "наращивание волос",
+    "стрижка машинкой",
+    "маникюр мужской"
+  ],
+  "dialog": {
+    "greeting": "Здравствуйте! Это {salon}. Могу подсказать цены, записать на услугу или ответить на вопросы. Например, напишите: «хочу на маникюр в субботу».",
+    "handoff": "Этот вопрос лучше уточнить у администратора — я передала ему ваше сообщение, он ответит здесь же в течение часа. А пока могу подсказать цены или записать вас на услугу.",
+    "reminder_note": "За 24 часа и за 2 часа до визита я напомню о записи. Если планы изменятся — просто напишите «перенести» или «отменить».",
+    "change_prompt": "Хорошо, давайте поправим. Что поменять: услугу, мастера или время? Например, можно написать «на педикюр» или «в воскресенье вечером»."
+  }
+};
+</script>
+<script>
+/*
+ * «Вторая смена» — ядро диалога ИИ-администратора (демо-версия).
+ * Работает и в браузере (window.ChatCore), и в Node (module.exports).
+ * Правила: цены, услуги, мастера и свободные окна берутся только из конфига
+ * и журнала записей. Всё, что скрипт не понял, уходит человеку (handoff).
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.ChatCore = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var WD_SHORT = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  var WD_ACC = ['воскресенье', 'понедельник', 'вторник', 'среду', 'четверг', 'пятницу', 'субботу'];
+  var MONTH_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+
+  var DAY_PATTERNS = [
+    [/воскресен|(?<![а-яё])вс(?![а-яё])/i, 0],
+    [/понедельник|(?<![а-яё])пн(?![а-яё])/i, 1],
+    [/вторник|(?<![а-яё])вт(?![а-яё])/i, 2],
+    [/сред[ауы]|(?<![а-яё])ср(?![а-яё])/i, 3],
+    [/четверг|(?<![а-яё])чт(?![а-яё])/i, 4],
+    [/пятниц|(?<![а-яё])пт(?![а-яё])/i, 5],
+    [/суббот|(?<![а-яё])сб(?![а-яё])/i, 6]
+  ];
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function toMin(hhmm) { var p = hhmm.split(':'); return (+p[0]) * 60 + (+p[1]); }
+  function fromMin(min) { return pad(Math.floor(min / 60)) + ':' + pad(min % 60); }
+  function dateToStr(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function strToDate(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addDays(d, n) { var r = new Date(d.getFullYear(), d.getMonth(), d.getDate()); r.setDate(r.getDate() + n); return r; }
+  function dt(dateStr, hhmm) {
+    var a = dateStr.split('-'), b = hhmm.split(':');
+    return new Date(+a[0], +a[1] - 1, +a[2], +b[0], +b[1], 0, 0);
+  }
+  function overlaps(aS, aE, bS, bE) { return aS < bE && bS < aE; }
+  function normalize(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim(); }
+  function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; }
+  function durationText(min) {
+    var h = Math.floor(min / 60), m = min % 60;
+    if (h && !m) return h + ' ч';
+    if (h) return h + ' ч ' + m + ' мин';
+    return m + ' мин';
+  }
+  function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function kwIndex(low, kw) {
+    if (kw.length <= 4) {
+      var re = new RegExp('(?<![а-яёa-z0-9])' + kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![а-яёa-z0-9])', 'i');
+      var m = re.exec(low);
+      return m ? m.index : -1;
+    }
+    return low.indexOf(kw);
+  }
+
+  function findServiceMention(low, config) {
+    var best = null;
+    for (var i = 0; i < config.services.length; i++) {
+      var s = config.services[i];
+      for (var j = 0; j < s.keywords.length; j++) {
+        var kw = s.keywords[j];
+        var idx = kwIndex(low, kw);
+        if (idx < 0) continue;
+        if (!best || idx < best.idx || (idx === best.idx && kw.length > best.len)) best = { id: s.id, idx: idx, len: kw.length };
+      }
+    }
+    return best ? best.id : null;
+  }
+
+  function detectDate(low, now) {
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (/послезавтра/.test(low)) return dateToStr(addDays(today, 2));
+    if (/сегодня/.test(low)) return dateToStr(today);
+    if (/завтра/.test(low)) return dateToStr(addDays(today, 1));
+    for (var i = 0; i < DAY_PATTERNS.length; i++) {
+      if (DAY_PATTERNS[i][0].test(low)) {
+        var wd = DAY_PATTERNS[i][1];
+        var delta = (wd - today.getDay() + 7) % 7;
+        return dateToStr(addDays(today, delta));
+      }
+    }
+    return null;
+  }
+
+  function extractHHMM(low) {
+    var res = [];
+    var re = /(?<!\d)(\d{1,2}):(\d{2})(?!\d)/g, m;
+    while ((m = re.exec(low))) {
+      var h = +m[1], mi = +m[2];
+      if (h >= 0 && h <= 23 && mi < 60) res.push(pad(h) + ':' + pad(mi));
+    }
+    var re2 = /(?:^|\s)(?:в|к|на|после)\s+(\d{1,2})(?=\s|$|[.,!?])/g;
+    while ((m = re2.exec(low))) {
+      var hh = +m[1];
+      if (hh >= 8 && hh <= 21) res.push(pad(hh) + ':00');
+    }
+    return res;
+  }
+
+  function detectTimePref(low) {
+    var m = low.match(/(?:^|\s)(в|к|на|после)\s+(\d{1,2})(?=\s|$|[.,!?])/);
+    if (m) {
+      var h = +m[2];
+      if (h >= 8 && h <= 21) {
+        var val = pad(h) + ':00';
+        return { type: m[1] === 'после' ? 'after' : 'exact', value: val };
+      }
+    }
+    var colon = low.match(/(?<!\d)(\d{1,2}):(\d{2})(?!\d)/);
+    if (colon) {
+      var hh = +colon[1], mi = +colon[2];
+      if (hh >= 8 && hh <= 21 && mi < 60) return { type: 'exact', value: pad(hh) + ':' + pad(mi) };
+    }
+    if (/утр|с утра/.test(low)) return { type: 'period', value: 'morning' };
+    if (/после обеда|обед|днем/.test(low)) return { type: 'period', value: 'day' };
+    if (/вечер|после работы|поздн/.test(low)) return { type: 'period', value: 'evening' };
+    return null;
+  }
+
+  function detectMaster(low, service, config) {
+    if (!service) return null;
+    for (var i = 0; i < service.masters.length; i++) {
+      var m = null;
+      for (var j = 0; j < config.masters.length; j++) if (config.masters[j].id === service.masters[i]) m = config.masters[j];
+      if (!m) continue;
+      var stem = m.name.toLowerCase().replace(/[ая]$/, '');
+      var re = new RegExp('(?<![а-яё])' + stem + '[ауеы]?(?![а-яё])', 'i');
+      if (re.test(low)) return m.id;
+    }
+    if (/без разницы|любой|любая|кто свободен|неважно|кто угодно|кто-нибудь|на ваше усмотрение/.test(low)) return 'any';
+    return null;
+  }
+
+  function parsePhone(raw) {
+    var d = String(raw).replace(/\D/g, '');
+    if (d.length === 11 && d[0] === '8') d = '7' + d.slice(1);
+    if (d.length === 10) d = '7' + d;
+    if (d.length === 11 && d[0] === '7') return '+' + d;
+    return null;
+  }
+
+  var NAME_STOP = /^(да|нет|не знаю|незнаю|хорошо|ладно|ок|окей|понятно|спасибо|привет|здравствуйте|сколько|цена|почему|зачем|отмена|перенести|изменить|не хочу|не буду)$/i;
+
+  function parseName(raw) {
+    var n = String(raw).trim().replace(/[.!]+$/, '').replace(/^(меня зовут|зовите меня|можно просто|я)\s+/i, '').trim();
+    if (!n || n.length > 40 || /[?0-9]/.test(n) || !/^[а-яёa-z][а-яёa-z\- ]*$/i.test(n)) return null;
+    if (NAME_STOP.test(n)) return null;
+    var parts = n.split(/\s+/).slice(0, 2).map(capitalize);
+    return parts.join(' ');
+  }
+
+  function create(config, opts) {
+    opts = opts || {};
+    var S = config.salon;
+    var dialog = config.dialog || {};
+    var nowFn = opts.now || function () { return new Date(); };
+    var bookings = opts.bookings || [];
+    var seq = opts.nextId || 1;
+    var newId = opts.newId || function () { return 'b' + (seq++); };
+
+    var st = {};
+    function resetPrefs() {
+      st.serviceId = null; st.masterId = null; st.dateStr = null; st.timePref = null;
+      st.proposals = []; st.candidates = []; st.offset = 0; st.offered = [];
+      st.awaitingBook = false; st.confirmed = null; st.fails = 0;
+    }
+    function resetAll() {
+      resetPrefs();
+      st.step = 'idle'; st.name = null; st.phone = null; st.cancelMode = null; st.rescheduleFrom = null;
+    }
+    resetAll();
+
+    function svc(id) { for (var i = 0; i < config.services.length; i++) if (config.services[i].id === id) return config.services[i]; return null; }
+    function mst(id) { for (var i = 0; i < config.masters.length; i++) if (config.masters[i].id === id) return config.masters[i]; return null; }
+
+    function formatSlot(c) {
+      var d = strToDate(c.dateStr);
+      return WD_SHORT[d.getDay()] + ', ' + d.getDate() + ' ' + MONTH_GEN[d.getMonth()] + ', ' + c.start;
+    }
+    function whenFull(c) {
+      var d = strToDate(c.dateStr);
+      return 'в ' + WD_ACC[d.getDay()] + ', ' + d.getDate() + ' ' + MONTH_GEN[d.getMonth()] + ', в ' + c.start;
+    }
+    function dateLabelAcc(dateStr) {
+      var d = strToDate(dateStr);
+      return WD_ACC[d.getDay()] + ', ' + d.getDate() + ' ' + MONTH_GEN[d.getMonth()];
+    }
+    function bookingLine(b) {
+      return svc(b.serviceId).name + ', мастер ' + mst(b.masterId).name + ', ' + whenFull(b);
+    }
+    function formatPhone(p) {
+      var d = p.replace(/\D/g, '');
+      return '+' + d[0] + ' ' + d.slice(1, 4) + ' ' + d.slice(4, 7) + '-' + d.slice(7, 9) + '-' + d.slice(9, 11);
+    }
+    function listServices(ids) {
+      return ids.map(function (id, i) { var s = svc(id); return (i + 1) + '. ' + s.name + ' — ' + money(s.price) + ', ' + durationText(s.duration); }).join('\n');
+    }
+
+    // ---------- слоты ----------
+    function slotsFor(masterId, serviceId, dateStr) {
+      var m = mst(masterId), s = svc(serviceId);
+      if (!m || !s) return [];
+      var date = strToDate(dateStr);
+      if (m.days.indexOf(date.getDay()) < 0) return [];
+      var dur = s.duration, step = S.slot_step_minutes || 30, close = toMin(m.end);
+      var earliest = new Date(nowFn().getTime() + (S.lead_time_minutes == null ? 60 : S.lead_time_minutes) * 60000);
+      var res = [];
+      for (var t = toMin(m.start); t + dur <= close; t += step) {
+        var start = dt(dateStr, fromMin(t));
+        if (start < earliest) continue;
+        var sT = start.getTime(), eT = sT + dur * 60000;
+        var busy = false;
+        for (var i = 0; i < bookings.length; i++) {
+          var b = bookings[i];
+          if (b.status === 'cancelled' || b.masterId !== masterId) continue;
+          if (overlaps(sT, eT, dt(b.dateStr, b.start).getTime(), dt(b.dateStr, b.end).getTime())) { busy = true; break; }
+        }
+        if (!busy) res.push({ masterId: masterId, serviceId: serviceId, dateStr: dateStr, start: fromMin(t), end: fromMin(t + dur), ts: sT });
+      }
+      return res;
+    }
+
+    function allCandidates() {
+      var s = svc(st.serviceId);
+      if (!s) return [];
+      var now = nowFn();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var masterIds = s.masters.slice();
+      if (st.masterId && st.masterId !== 'any') masterIds = masterIds.filter(function (id) { return id === st.masterId; });
+      var horizon = S.booking_horizon_days || 14;
+      var days = [];
+      if (st.dateStr) days = [st.dateStr];
+      else for (var i = 0; i < horizon; i++) days.push(dateToStr(addDays(today, i)));
+      var list = [];
+      for (var d = 0; d < days.length; d++) {
+        for (var mi = 0; mi < masterIds.length; mi++) {
+          var arr = slotsFor(masterIds[mi], st.serviceId, days[d]);
+          for (var k = 0; k < arr.length; k++) { arr[k].order = mi; arr[k].diff = 0; list.push(arr[k]); }
+        }
+      }
+      list.sort(function (a, b) { return a.ts - b.ts || a.order - b.order; });
+      var tp = st.timePref;
+      if (tp) {
+        if (tp.type === 'period') {
+          list = list.filter(function (c) {
+            var h = Math.floor(toMin(c.start) / 60);
+            if (tp.value === 'morning') return h < 12;
+            if (tp.value === 'day') return h >= 12 && h < 17;
+            return h >= 17;
+          });
+        } else if (tp.type === 'exact') {
+          var target = toMin(tp.value);
+          for (var j = 0; j < list.length; j++) list[j].diff = Math.abs(toMin(list[j].start) - target);
+          list.sort(function (a, b) { return a.diff - b.diff || a.ts - b.ts || a.order - b.order; });
+        } else if (tp.type === 'after') {
+          var from = toMin(tp.value);
+          list = list.filter(function (c) { return toMin(c.start) >= from; });
+        }
+      }
+      return list;
+    }
+
+    // ---------- вывод ----------
+    function showChunk(out) {
+      var chunk = st.candidates.slice(st.offset, st.offset + 3);
+      st.proposals = chunk;
+      var s = svc(st.serviceId);
+      var header = st.offset === 0
+        ? s.name + ' — ' + money(s.price) + ', ' + durationText(s.duration) + '. Свободные окна:'
+        : 'Ещё свободные окна:';
+      var lines = chunk.map(function (c, i) { return (i + 1) + '. ' + formatSlot(c) + ' — ' + mst(c.masterId).name; });
+      out.messages.push([header].concat(lines).concat(['Напишите номер варианта или удобное время. Не подходит — скажите «другое время».']).join('\n'));
+      return out;
+    }
+
+    function showServiceList(out, ids) {
+      st.offered = ids.slice();
+      st.step = 'choose_service';
+      out.messages.push('Вот что можем сделать:\n' + listServices(ids) + '\nНа какую услугу вас записать? Напишите название или номер.');
+      return out;
+    }
+
+    function presentCandidates(out) {
+      st.fails = 0;
+      var s = svc(st.serviceId);
+      if (!s) return showServiceList(out, config.services.map(function (x) { return x.id; }));
+      var notes = [];
+      var list = allCandidates();
+      if (!list.length && st.timePref) {
+        notes.push('В выбранное время свободных окон нет.');
+        st.timePref = null; list = allCandidates();
+      }
+      if (!list.length && st.masterId) {
+        notes.push(mst(st.masterId).name + ' в это время не принимает.');
+        st.masterId = null; list = allCandidates();
+      }
+      if (!list.length && st.dateStr) {
+        notes.push('На ' + dateLabelAcc(st.dateStr) + ' свободных окон нет.');
+        st.dateStr = null; list = allCandidates();
+      }
+      if (!list.length) {
+        out.messages.push('На ближайшие две недели свободных окон нет. Передала администратору — он напишет вам, как только появится окно.');
+        out.events.push({ type: 'handoff', reason: 'no_slots', text: '' });
+        var keepName = st.name, keepPhone = st.phone;
+        resetPrefs(); st.step = 'idle'; st.name = keepName; st.phone = keepPhone;
+        return out;
+      }
+      if (notes.length) out.messages.push(notes.join(' ') + ' Вот ближайшие свободные окна:');
+      st.candidates = list; st.offset = 0; st.step = 'choose_slot';
+      return showChunk(out);
+    }
+
+    function fail(out, text) {
+      st.fails = (st.fails || 0) + 1;
+      if (st.fails >= 2) {
+        out.messages.push(dialog.handoff || 'Передала вопрос администратору — он ответит здесь же в течение часа.');
+        out.events.push({ type: 'handoff', reason: 'not_understood', text: st.lastText || '' });
+        var keepName = st.name, keepPhone = st.phone;
+        resetPrefs(); st.step = 'idle'; st.name = keepName; st.phone = keepPhone;
+        return out;
+      }
+      out.messages.push(text);
+      return out;
+    }
+
+    function reprompt(out) {
+      if (st.step === 'choose_slot' && st.proposals.length) out.messages.push('Возвращаюсь к записи: вам подходит какой-то из вариантов? Напишите номер или «другое время».');
+      else if (st.step === 'choose_service') out.messages.push('На какую услугу вас записать? Напишите название или номер из списка.');
+      else if (st.step === 'ask_book') out.messages.push('Записать вас? Напишите «да» или «нет».');
+      return out;
+    }
+
+    function confirmSummary(out) {
+      var p = st.confirmed, s = svc(p.serviceId), m = mst(p.masterId);
+      st.step = 'confirm';
+      out.messages.push(
+        'Проверьте, всё верно?\n' +
+        '• Услуга: ' + s.name + ' — ' + money(s.price) + '\n' +
+        '• Мастер: ' + m.name + '\n' +
+        '• Когда: ' + whenFull(p) + '\n' +
+        '• Адрес: ' + S.address + '\n' +
+        '• Имя: ' + st.name + '\n' +
+        '• Телефон: ' + formatPhone(st.phone) + '\n\n' +
+        'Всё верно — напишите «да». Нужно что-то поменять — напишите «изменить».'
+      );
+      return out;
+    }
+
+    // ---------- разбор предпочтений ----------
+    function applyPrefs(low, raw, now) {
+      var changed = false;
+      var sid = findServiceMention(low, config);
+      if (sid && sid !== st.serviceId) {
+        st.serviceId = sid; changed = true;
+        var ns = svc(sid);
+        if (st.masterId && ns.masters.indexOf(st.masterId) < 0) st.masterId = null;
+        st.awaitingBook = false;
+      }
+      var dd = detectDate(low, now);
+      if (dd && dd !== st.dateStr) { st.dateStr = dd; changed = true; }
+      var tp = detectTimePref(low);
+      if (tp && JSON.stringify(tp) !== JSON.stringify(st.timePref)) { st.timePref = tp; changed = true; }
+      var md = st.serviceId ? detectMaster(low, svc(st.serviceId), config) : null;
+      if (md === 'any') {
+        if (st.masterId && st.masterId !== 'any') { st.masterId = null; changed = true; }
+      } else if (md && md !== st.masterId) { st.masterId = md; changed = true; }
+      return changed;
+    }
+
+    function matchSelection(low, raw, now) {
+      var chunk = st.proposals;
+      if (!chunk || !chunk.length) return -1;
+      // 1. просто номер варианта
+      var n = low.match(/^\s*(?:вариант\s*|номер\s*)?([1-9])\s*[.!)]?\s*$/);
+      if (n) { var idx = (+n[1]) - 1; return idx < chunk.length ? idx : -1; }
+      // 2. порядковые слова
+      if (/(?<![а-яё])перв/.test(low)) return 0;
+      if (/втор(ой|ое|ую|ые|ого|ому)/.test(low) && !/вторник/.test(low)) return chunk[1] ? 1 : -1;
+      if (/(?<![а-яё])трет/.test(low)) return chunk[2] ? 2 : -1;
+      if (/последн/.test(low)) return chunk.length - 1;
+      // 3. время, совпавшее с предложенным
+      var times = extractHHMM(low);
+      for (var i = 0; i < times.length; i++) {
+        for (var j = 0; j < chunk.length; j++) if (chunk[j].start === times[i]) return j;
+      }
+      // 4. день недели / сегодня / завтра, совпавшие с предложенным
+      var dd = detectDate(low, now);
+      if (dd) {
+        for (var k = 0; k < chunk.length; k++) if (chunk[k].dateStr === dd) return k;
+      }
+      // 5. новые предпочтения — пусть их обработает applyPrefs
+      if (dd || detectTimePref(low) || detectMaster(low, svc(st.serviceId), config) || (findServiceMention(low, config) && findServiceMention(low, config) !== st.serviceId)) return -1;
+      // 6. согласие
+      var negative = /(^|[^а-яё])(нет|не подходит|не устраивает|не надо|не хочу|не буду|другое|другие|еще|следующ)([^а-яё]|$)/.test(low);
+      if (negative) return -1;
+      var approve = /(^|[^а-яё])(да|ага|угу|ок|окей|хорошо|подходит|давайте|можно|записывайте|запишите|записать|беру|согласна|согласен|идет|устраивает|пойдет)([^а-яё]|$)/.test(low);
+      return approve ? 0 : -1;
+    }
+
+    function chooseProposal(out, idx) {
+      var p = st.proposals[idx];
+      st.confirmed = { masterId: p.masterId, serviceId: p.serviceId, dateStr: p.dateStr, start: p.start, end: p.end };
+      st.fails = 0;
+      if (st.name && st.phone) return confirmSummary(out);
+      var s = svc(p.serviceId), m = mst(p.masterId);
+      st.step = 'ask_name';
+      out.messages.push('Отлично! ' + s.name + ' — ' + money(s.price) + ', мастер ' + m.name + ', ' + whenFull(p) + '. Как вас зовут?');
+      return out;
+    }
+
+    // ---------- главный обработчик ----------
+    function handle(rawIn) {
+      var raw = String(rawIn == null ? '' : rawIn).trim();
+      var out = { messages: [], events: [] };
+      if (!raw) return out;
+      var low = normalize(raw);
+      var now = nowFn();
+      st.lastText = raw;
+      function say(t) { out.messages.push(t); }
+      var faqItem = matchFaq(low);
+      var priceIntent = /сколько стоит|сколько стоят|стоимость|цена|цены|прайс|почем|сколько выходит|сколько будет/.test(low);
+
+      // ----- то, чего в студии нет: не выдумываем, а передаём администратору -----
+      var unknown = (config.unknown || []).filter(function (k) { return low.indexOf(k) >= 0; });
+      if (unknown.length) {
+        say(dialog.handoff || 'Передала вопрос администратору — он ответит здесь же в течение часа.');
+        out.events.push({ type: 'handoff', reason: 'unknown_service', text: raw });
+        if (st.step === 'choose_service' || st.step === 'choose_slot' || st.step === 'ask_book') reprompt(out);
+        return out;
+      }
+
+      // ----- подтверждение записи -----
+      if (st.step === 'confirm') {
+        if (/отмен/.test(low)) { resetAll(); say('Хорошо, запись не оформляю. Если передумаете — просто напишите.'); return out; }
+        if (faqItem) { say(faqItem.answer); say('Возвращаюсь к записи: всё верно? Напишите «да» или «изменить».'); return out; }
+        if (priceIntent) {
+          var ps = findServiceMention(low, config);
+          if (ps) say(svc(ps).name + ' — ' + money(svc(ps).price) + ', ' + durationText(svc(ps).duration) + '.');
+          say('Возвращаюсь к вашей записи: всё верно? Напишите «да» или «изменить».');
+          return out;
+        }
+        var change = /измен|поменя|исправ|неверн|не так|не то|другое|заново|перенес|перенос|(^|[^а-яё])нет([^а-яё]|$)/.test(low);
+        var approve = /(^|[^а-яё])(да|ага|угу|ок|окей|хорошо|подтверждаю|верно|точно)([^а-яё]|$)/.test(low) || /все верно/.test(low);
+        if (approve && !change) {
+          var p = st.confirmed;
+          var b = {
+            id: newId(), masterId: p.masterId, serviceId: p.serviceId, dateStr: p.dateStr,
+            start: p.start, end: p.end, name: st.name, phone: st.phone, status: 'booked',
+            createdAt: now.toISOString(), remind24: false, remind2: false
+          };
+          bookings.push(b);
+          out.events.push({ type: 'booking', booking: b });
+          var s = svc(b.serviceId), m = mst(b.masterId);
+          say('Готово! Записала вас:\n• ' + s.name + ' — ' + money(s.price) + '\n• Мастер: ' + m.name + '\n• ' + whenFull(b) + '\n• ' + S.address + '\n\n' + (dialog.reminder_note || ''));
+          resetAll();
+          return out;
+        }
+        if (change) {
+          var wasName = st.name, wasPhone = st.phone;
+          resetPrefs();
+          st.name = wasName; st.phone = wasPhone; st.step = 'idle';
+          say(dialog.change_prompt || 'Хорошо, давайте поправим. Что поменять: услугу, мастера или время?');
+          return out;
+        }
+        say('Напишите «да», если всё верно, или «изменить», если нужно что-то поправить.');
+        return out;
+      }
+
+      // ----- имя -----
+      if (st.step === 'ask_name') {
+        if (/отмен/.test(low)) { resetAll(); say('Хорошо, запись не оформляю. Если передумаете — просто напишите.'); return out; }
+        if (faqItem) { say(faqItem.answer); say('А теперь подскажите, как вас зовут?'); return out; }
+        if (priceIntent) { say('Сначала оформим запись, осталось только имя. Как вас зовут?'); return out; }
+        var nm = parseName(raw);
+        if (!nm) { say('Напишите, пожалуйста, имя — так администратор поймёт, кого ждать.'); return out; }
+        st.name = nm; st.step = 'ask_phone';
+        say('Приятно познакомиться, ' + nm + '! Оставьте, пожалуйста, номер телефона — пришлю подтверждение записи и напомню о визите.');
+        return out;
+      }
+
+      // ----- телефон -----
+      if (st.step === 'ask_phone') {
+        if (faqItem) { say(faqItem.answer); say('Оставьте, пожалуйста, номер телефона для подтверждения записи.'); return out; }
+        if (/зачем|для чего/.test(low)) { say('Номер нужен, чтобы подтвердить запись и напомнить о визите за день. Без него администратор не сможет внести вас в журнал.'); return out; }
+        if (/не хочу|не буду|не дам|не оставлю|без телефона|не давайте/.test(low)) {
+          say('Хорошо, тогда передам администратору — он свяжется с вами здесь же и запишет вручную.');
+          out.events.push({ type: 'handoff', reason: 'no_phone', text: raw });
+          resetAll();
+          return out;
+        }
+        if (/отмен/.test(low)) { resetAll(); say('Хорошо, запись не оформляю. Если передумаете — просто напишите.'); return out; }
+        var ph = parsePhone(raw);
+        if (!ph) { say('Кажется, в номере ошибка. Напишите, пожалуйста, в формате +7 900 000-00-00.'); return out; }
+        st.phone = ph;
+        return confirmSummary(out);
+      }
+
+      // ----- отмена / перенос: ждём телефон -----
+      if (st.step === 'cancel_phone') {
+        var cp = parsePhone(raw);
+        if (!cp) { say('Напишите, пожалуйста, номер телефона, на который оформляли запись. Например: +7 921 123-45-67.'); return out; }
+        var found = null;
+        for (var i = bookings.length - 1; i >= 0; i--) {
+          if (bookings[i].phone === cp && bookings[i].status === 'booked') { found = bookings[i]; break; }
+        }
+        if (!found) {
+          say('Не нашла действующую запись на этот номер. Передала администратору — он проверит вручную и ответит здесь же.');
+          out.events.push({ type: 'handoff', reason: 'cancellation_not_found', text: raw });
+          st.step = 'idle'; st.cancelMode = null;
+          return out;
+        }
+        var line = bookingLine(found);
+        found.status = 'cancelled'; found.cancelledAt = now.toISOString();
+        if (st.cancelMode === 'cancel') {
+          out.events.push({ type: 'cancel', booking: found });
+          say('Отменила запись: ' + line + '. Если захотите записаться снова — просто напишите.');
+          st.step = 'idle'; st.cancelMode = null;
+          return out;
+        }
+        out.events.push({ type: 'cancel', booking: found, reason: 'reschedule' });
+        st.serviceId = found.serviceId; st.masterId = found.masterId; st.dateStr = null; st.timePref = null;
+        st.name = found.name; st.phone = found.phone; st.cancelMode = null; st.fails = 0;
+        say('Хорошо, перенесём. Старую запись освободила — вот свободные окна:');
+        return presentCandidates(out);
+      }
+
+      // ----- вопрос о цене -----
+      if (priceIntent && (st.step === 'idle' || st.step === 'choose_service' || st.step === 'ask_book')) {
+        var sid = findServiceMention(low, config);
+        if (sid) {
+          var sPrice = svc(sid);
+          applyPrefs(low, raw, now);
+          st.awaitingBook = false; st.fails = 0;
+          say(sPrice.name + ' — ' + money(sPrice.price) + ', длительность ' + durationText(sPrice.duration) + '. Записать вас?');
+          st.step = 'ask_book';
+          return out;
+        }
+        say('Вот наши услуги и цены:\n' + listServices(config.services.map(function (x) { return x.id; })) + '\nНа какую услугу вас записать?');
+        st.offered = config.services.map(function (x) { return x.id; });
+        st.step = 'choose_service';
+        return out;
+      }
+
+      // ----- приветствие -----
+      if (/^(привет|здравствуйте|здравствуй|добрый день|добрый вечер|доброе утро|добрый|хай|hello|hi)[!.,\s]*$/.test(low)) {
+        say((dialog.greeting || 'Здравствуйте! Чем могу помочь?').replace('{salon}', S.name));
+        if (st.step !== 'idle') reprompt(out);
+        return out;
+      }
+
+      // ----- вопросы из базы знаний -----
+      if (faqItem) {
+        say(faqItem.answer);
+        if (st.step !== 'idle') reprompt(out);
+        return out;
+      }
+
+      // ----- отмена и перенос записи -----
+      var cfKind = null;
+      if (/отмен|перенес|перенос/.test(low)) {
+        var mentionsBooking = /запис|визит|бронь/.test(low);
+        var isCancelWord = /отмен/.test(low);
+        var isReschedWord = /перенес|перенос/.test(low);
+        if (st.step === 'idle') {
+          cfKind = (isReschedWord && !isCancelWord) ? 'reschedule' : 'cancel';
+        } else if (st.step === 'choose_service' || st.step === 'choose_slot' || st.step === 'ask_book') {
+          if ((isCancelWord && (mentionsBooking || /^отмен/.test(low))) || (isReschedWord && mentionsBooking)) {
+            cfKind = (isReschedWord && !isCancelWord) ? 'reschedule' : 'cancel';
+          }
+        }
+      }
+      if (cfKind) {
+        st.cancelMode = cfKind;
+        st.step = 'cancel_phone';
+        say(cfKind === 'reschedule'
+          ? 'Хорошо, перенесём. Напишите номер телефона, на который оформлена запись, — найду её.'
+          : 'Хорошо, отменим. Напишите номер телефона, на который оформлена запись, — найду её.');
+        return out;
+      }
+
+      // ----- выбор услуги из списка -----
+      if (st.step === 'choose_service') {
+        var chosen = null;
+        var num = low.match(/^\s*(?:вариант\s*|номер\s*)?([1-9])\s*[.!)]?\s*$/);
+        if (num) chosen = st.offered[(+num[1]) - 1] || null;
+        if (!chosen) chosen = findServiceMention(low, config);
+        if (chosen) {
+          st.serviceId = chosen; st.fails = 0; st.awaitingBook = false;
+          if (st.masterId && svc(chosen).masters.indexOf(st.masterId) < 0) st.masterId = null;
+          var dd1 = detectDate(low, now); if (dd1) st.dateStr = dd1;
+          var tp1 = detectTimePref(low); if (tp1) st.timePref = tp1;
+          var md1 = detectMaster(low, svc(chosen), config);
+          if (md1) st.masterId = md1 === 'any' ? null : md1;
+          return presentCandidates(out);
+        }
+        var dd2 = detectDate(low, now), tp2 = detectTimePref(low);
+        if (dd2 || tp2) {
+          if (dd2) st.dateStr = dd2;
+          if (tp2) st.timePref = tp2;
+          say('На какую услугу вас записать?');
+          return showServiceList(out, config.services.map(function (x) { return x.id; }));
+        }
+        return fail(out, 'На какую услугу вас записать? Напишите название или номер из списка.');
+      }
+
+      // ----- ждём «да/нет» после вопроса о цене -----
+      if (st.step === 'ask_book') {
+        var changedBook = applyPrefs(low, raw, now);
+        var approveBook = /(^|[^а-яё])(да|ага|угу|ок|окей|хорошо|давайте|подходит|записывайте|запишите|записать|можно|хочу|давай)([^а-яё]|$)/.test(low);
+        if (changedBook && st.serviceId) {
+          var sb = svc(st.serviceId);
+          if (approveBook) return presentCandidates(out);
+          say(sb.name + ' — ' + money(sb.price) + ', длительность ' + durationText(sb.duration) + '. Записать вас?');
+          return out;
+        }
+        if (approveBook) return presentCandidates(out);
+        if (/^(нет|не надо|не хочу|спасибо|не сейчас|потом|позже)([^а-яё]|$)/.test(low)) { say('Хорошо, если что — обращайтесь!'); resetPrefs(); st.step = 'idle'; return out; }
+        return fail(out, 'Записать вас? Напишите «да» или «нет».');
+      }
+
+      // ----- выбор окна -----
+      if (st.step === 'choose_slot') {
+        var idx2 = matchSelection(low, raw, now);
+        if (idx2 >= 0) return chooseProposal(out, idx2);
+        var changed2 = applyPrefs(low, raw, now);
+        if (changed2) return presentCandidates(out);
+        if (/другое|другие|еще|следующ|не подходит|не устраивает|не то|не удобно|неудобно|(^|[^а-яё])нет([^а-яё]|$)/.test(low)) {
+          st.offset += 3;
+          if (st.offset >= st.candidates.length) {
+            st.offset = 0;
+            say('Это все свободные окна на ближайшие две недели. Начнём сначала:');
+          }
+          return showChunk(out);
+        }
+        if (/услуг|цены|прайс|что у вас/.test(low)) {
+          say('Вот наши услуги и цены:\n' + listServices(config.services.map(function (x) { return x.id; })));
+          return reprompt(out);
+        }
+        return fail(out, 'Не совсем поняла. Напишите номер подходящего окна, например «2», или скажите «другое время».');
+      }
+
+      // ----- свободный режим -----
+      if (st.serviceId && /другое время|другие варианты|другое окно|поменять время|изменить время|другие окна/.test(low)) {
+        return presentCandidates(out);
+      }
+      var changed = applyPrefs(low, raw, now);
+      if (changed) {
+        if (!st.serviceId) {
+          say('На какую услугу вас записать?');
+          return showServiceList(out, config.services.map(function (x) { return x.id; }));
+        }
+        var sv = svc(st.serviceId);
+        var dm = detectDate(low, now), tm = detectTimePref(low), mm = detectMaster(low, sv, config);
+        var verb = /запис|хочу|можно|давай|подбери|подобрать|выбери|свободн|окошк|есть окн|удобн|получится|займ|занят|заброн|бронь/.test(low);
+        st.fails = 0;
+        if (verb || dm || tm || mm) return presentCandidates(out);
+        say(sv.name + ' — ' + money(sv.price) + ', длительность ' + durationText(sv.duration) + '. Записать вас?');
+        st.step = 'ask_book';
+        return out;
+      }
+
+      if (/услуг|что у вас|что делаете|какие есть|чем занимаетесь|что предлагаете|прайс|цены/.test(low)) {
+        say('Вот что можем сделать:\n' + listServices(config.services.map(function (x) { return x.id; })) + '\nНа какую услугу вас записать?');
+        st.offered = config.services.map(function (x) { return x.id; });
+        st.step = 'choose_service';
+        return out;
+      }
+      if (/спасибо|благодар|спс/.test(low)) { say('Пожалуйста! Если появятся вопросы — я на связи 24/7.'); return out; }
+      if (/пока|до свидания|до встречи/.test(low)) { say('До встречи! Буду рада помочь, когда понадобится.'); return out; }
+
+      say(dialog.handoff || 'Передала вопрос администратору — он ответит здесь же в течение часа.');
+      out.events.push({ type: 'handoff', reason: 'unknown', text: raw });
+      return out;
+    }
+
+    function matchFaq(low) {
+      var faq = config.faq || [];
+      for (var i = 0; i < faq.length; i++) {
+        for (var j = 0; j < faq[i].keywords.length; j++) {
+          if (low.indexOf(faq[i].keywords[j]) >= 0) return faq[i];
+        }
+      }
+      return null;
+    }
+
+    return {
+      handle: handle,
+      get state() { return st; },
+      get bookings() { return bookings; },
+      setNow: function (fn) { nowFn = fn; },
+      serialize: function () { return JSON.parse(JSON.stringify(st)); },
+      restore: function (snap) {
+        resetAll();
+        if (!snap || typeof snap !== 'object') return;
+        Object.keys(snap).forEach(function (k) { st[k] = snap[k]; });
+      }
+    };
+  }
+
+  return {
+    create: create,
+    _internals: {
+      normalize: normalize, detectDate: detectDate, detectTimePref: detectTimePref,
+      parsePhone: parsePhone, parseName: parseName, findServiceMention: findServiceMention,
+      extractHHMM: extractHHMM
+    }
+  };
+});
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var cfg = window.SALON_CONFIG;
+  if (!cfg || !window.ChatCore) return;
+
+  var bot = ChatCore.create(cfg, {});
+  var messagesEl = document.getElementById('chat-messages');
+  var form = document.getElementById('chat-form');
+  var input = document.getElementById('chat-input');
+  var sendBtn = document.getElementById('chat-send');
+  var chips = document.getElementById('chat-chips');
+  var busy = false;
+
+  function scrollDown() { messagesEl.scrollTop = messagesEl.scrollHeight; }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function addMsg(role, text) {
+    var el = document.createElement('div');
+    el.className = 'msg ' + role;
+    el.textContent = text;
+    messagesEl.appendChild(el);
+    scrollDown();
+    return el;
+  }
+  function addSys(text) { return addMsg('sys', text); }
+  function showTyping() {
+    var el = document.createElement('div');
+    el.className = 'typing';
+    el.setAttribute('aria-label', 'Бот печатает');
+    el.innerHTML = '<i></i><i></i><i></i>';
+    messagesEl.appendChild(el);
+    scrollDown();
+    return el;
+  }
+  function fmtDate(dateStr) {
+    var p = dateStr.split('-');
+    return p[2] + '.' + p[1];
+  }
+  function eventNote(ev) {
+    if (ev.type === 'booking') {
+      var b = ev.booking;
+      var s = cfg.services.filter(function (x) { return x.id === b.serviceId; })[0];
+      var m = cfg.masters.filter(function (x) { return x.id === b.masterId; })[0];
+      return 'Уведомление администратору: новая запись — ' + b.name + ', ' + (s ? s.name.toLowerCase() : '') + ', мастер ' + (m ? m.name : '') + ', ' + fmtDate(b.dateStr) + ' в ' + b.start;
+    }
+    if (ev.type === 'handoff') return 'Уведомление администратору: вопрос передан живому человеку';
+    if (ev.type === 'cancel') return 'Журнал записи обновлён: визит отменён, окно свободно';
+    return '';
+  }
+
+  async function send(text) {
+    text = (text || '').trim();
+    if (!text || busy) return;
+    busy = true;
+    input.disabled = true; sendBtn.disabled = true;
+    addMsg('user', text);
+    input.value = '';
+    var res = bot.handle(text);
+    var i;
+    for (i = 0; i < res.messages.length; i++) {
+      var m = res.messages[i];
+      var typing = showTyping();
+      await sleep(Math.min(1100, 380 + m.length * 6));
+      typing.remove();
+      addMsg('bot', m);
+      await sleep(140);
+    }
+    for (i = 0; i < res.events.length; i++) {
+      var note = eventNote(res.events[i]);
+      if (note) { await sleep(260); addSys(note); }
+    }
+    busy = false;
+    input.disabled = false; sendBtn.disabled = false;
+    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
+  chips.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.chip') : null;
+    if (btn) send(btn.textContent);
+  });
+
+  var greeting = (cfg.dialog.greeting || 'Здравствуйте!').replace('{salon}', cfg.salon.name);
+  addMsg('bot', greeting);
+})();
+</script>
+</body>
+</html>
